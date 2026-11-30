@@ -7,6 +7,7 @@ import fr.tilleuls.mediatheque.model.TypeDocument;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import java.time.Clock;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -26,7 +27,7 @@ class ScenarioQuotaIT {
                 System.getenv("MEDIATHEQUE_DB_PASSWORD"));
         repository.initialiserSchema();
         repository.viderTout();
-        service = new ServiceEmprunt(repository);
+        service = new ServiceEmprunt(repository, Clock.systemDefaultZone());
     }
 
     @Test
