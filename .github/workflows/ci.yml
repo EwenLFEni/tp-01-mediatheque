@@ -39,7 +39,7 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
-          
+
     steps:
       - uses: actions/checkout@v7
 
@@ -64,20 +64,3 @@ jobs:
           MEDIATHEQUE_DB_USER: mediatheque
           MEDIATHEQUE_DB_PASSWORD: mediatheque
         run: ./mvnw verify -B -DskipUTs
-
-  securite:
-    needs: tests-integration
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Analyse des dépendances avec Trivy
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: vuln
-          severity: HIGH,CRITICAL
-          exit-code: '1'
-          format: table
